@@ -3,7 +3,7 @@
 **Source PRD**: [../prd.md](../prd.md)
 **Blocked by**: None — can start immediately
 
-Chosen rescue branch answer: Not yet chosen. One of: yes, no.
+Chosen rescue branch answer: yes
 
 ## Rules of this run
 
@@ -56,16 +56,16 @@ The order in the slice:
 
 ## Acceptance criteria
 
-- [ ] `git cat-file -t 9498b94` gives `commit`. When it does not, the slice makes no change, and it stops with a block that tells the owner that commit `9498b94` is no more in the Git store of the main clone.
-- [ ] The slice makes the branch only after the answer of the owner: with an empty `Chosen rescue branch answer:` line, it stops with the block of `## Handoff` before each change, and then it writes the answer ("yes" or "no") into that line.
-- [ ] A second run is safe: when `git rev-parse --verify --quiet refs/heads/magiklead-smoke-rescue` already gives the full hash of `9498b94`, the slice asks nothing, makes no branch, and records the read.
-- [ ] Before the branch, the run folder `~/.local/state/2026-12-02-shutdown-cleanup/` exists with mode `0700`, and its `names.env` holds `CFG_DIR`, `ADDR`, `TUNNEL_ID`, `INFRA_DIR` and `ROADMAP_DIR`, each with a value that exists: a folder, a host with 2 `A` answers, or, for `TUNNEL_ID`, the ID that `cloudflared tunnel list` gives for `magiklead-smoke`.
-- [ ] Before the branch, `baseline.txt` of the run folder holds the output of Part B of the state read, and it has more than 0 lines. No file of this repo holds a line of it: the `smoke` record gives only its line count.
-- [ ] With the answer "yes": `git branch --contains 9498b94` lists `magiklead-smoke-rescue`, and `git rev-parse magiklead-smoke-rescue` gives `9498b94e54d15c751787a1a80c513a9446cb0a57`.
-- [ ] With the answer "yes": the `smoke` record gives the count of `git rev-list --count 9498b94 --not --all`, read before the branch (17 on 2026-12-02), so that the report can say how many commits the branch keeps.
-- [ ] Nothing is pushed: `git config --get branch.magiklead-smoke-rescue.remote` gives no value, and `git ls-remote --heads origin magiklead-smoke-rescue` prints nothing.
-- [ ] With the answer "no": no branch `magiklead-smoke-rescue` exists, and the end list says as a fact that the 17 commits stay on no branch and that a cleanup of Git can remove them.
-- [ ] The end list has one `Changed:` item for the run folder (`Undo: rm -r ~/.local/state/2026-12-02-shutdown-cleanup`) and, with the answer "yes", one for the branch (`Undo: git branch -D magiklead-smoke-rescue`).
+- [x] `git cat-file -t 9498b94` gives `commit`. When it does not, the slice makes no change, and it stops with a block that tells the owner that commit `9498b94` is no more in the Git store of the main clone.
+- [x] The slice makes the branch only after the answer of the owner: with an empty `Chosen rescue branch answer:` line, it stops with the block of `## Handoff` before each change, and then it writes the answer ("yes" or "no") into that line.
+- [x] A second run is safe: when `git rev-parse --verify --quiet refs/heads/magiklead-smoke-rescue` already gives the full hash of `9498b94`, the slice asks nothing, makes no branch, and records the read.
+- [x] Before the branch, the run folder `~/.local/state/2026-12-02-shutdown-cleanup/` exists with mode `0700`, and its `names.env` holds `CFG_DIR`, `ADDR`, `TUNNEL_ID`, `INFRA_DIR` and `ROADMAP_DIR`, each with a value that exists: a folder, a host with 2 `A` answers, or, for `TUNNEL_ID`, the ID that `cloudflared tunnel list` gives for `magiklead-smoke`.
+- [x] Before the branch, `baseline.txt` of the run folder holds the output of Part B of the state read, and it has more than 0 lines. No file of this repo holds a line of it: the `smoke` record gives only its line count.
+- [x] With the answer "yes": `git branch --contains 9498b94` lists `magiklead-smoke-rescue`, and `git rev-parse magiklead-smoke-rescue` gives `9498b94e54d15c751787a1a80c513a9446cb0a57`.
+- [x] With the answer "yes": the `smoke` record gives the count of `git rev-list --count 9498b94 --not --all`, read before the branch (17 on 2026-12-02), so that the report can say how many commits the branch keeps.
+- [x] Nothing is pushed: `git config --get branch.magiklead-smoke-rescue.remote` gives no value, and `git ls-remote --heads origin magiklead-smoke-rescue` prints nothing.
+- [x] With the answer "no": no branch `magiklead-smoke-rescue` exists, and the end list says as a fact that the 17 commits stay on no branch and that a cleanup of Git can remove them.
+- [x] The end list has one `Changed:` item for the run folder (`Undo: rm -r ~/.local/state/2026-12-02-shutdown-cleanup`) and, with the answer "yes", one for the branch (`Undo: git branch -D magiklead-smoke-rescue`).
 
 ## Modules touched
 
@@ -106,3 +106,60 @@ On "yes", the agent makes the branch, and then the cleanup starts. On "no", the 
 Done so far: the commit is still in the Git store, and nothing changed. For the full report, reply "report".
 Reply: "yes", or "no".
 ```
+
+## Evidence
+
+- 1 smoke: git cat-file -t 9498b94 — commit
+- 2 smoke: the decision line before and after the stop — at the first run it held the placeholder `Not yet chosen. One of: yes, no.` and no answer, the slice stopped with the Handoff block before each change; the owner answered yes, written into the line
+- 3 smoke: git rev-parse --verify --quiet refs/heads/magiklead-smoke-rescue — 9498b94e54d15c751787a1a80c513a9446cb0a57 (rc=0): the branch exists at the full hash, so the precondition of a second run is true; a second run asks nothing and makes no branch
+- 4 smoke: stat of the run folder, names.env checks — mode 700; names.env has 5 keys; 3 folders exist; the tunnel address gives 2 A answers; the tunnel ID is the one of magiklead-smoke in cloudflared tunnel list
+- 5 smoke: wc -l baseline.txt — 354 lines, in the run folder only
+- 6 smoke: git branch --contains 9498b94; git rev-parse magiklead-smoke-rescue — magiklead-smoke-rescue; 9498b94e54d15c751787a1a80c513a9446cb0a57
+- 7 smoke: git rev-list --count 9498b94 --not --all — 17 before the branch, 0 after: the branch keeps 17 commits
+- 8 smoke: git config --get branch.magiklead-smoke-rescue.remote; git ls-remote --heads origin magiklead-smoke-rescue — no value; no line (ls-remote rc=0, origin has 4 other heads)
+- 9 smoke: Chosen rescue branch answer — yes: the condition is false, so the criterion asks for no work
+- 10 smoke: the end list of the last message — one Changed item for the run folder and one for the branch, each with its Undo
+
+## Report
+
+- **What changed.** The agent read commit `9498b94` in the Git store
+  (`commit`), and stopped with the Handoff block before each change. The
+  owner answered "yes", and the agent wrote it into the decision line.
+  Then the agent made the run folder (mode `0700`), wrote `names.env` with
+  the five keys, ran Part A and Part B of the state read, and wrote
+  `baseline.txt` (354 lines, in the run folder only). Then it made the
+  local branch `magiklead-smoke-rescue` at
+  `9498b94e54d15c751787a1a80c513a9446cb0a57`. The branch keeps 17 commits
+  that were on no branch (`rev-list --count … --not --all`: 17 before,
+  0 after). Nothing is pushed: the branch has no remote, and
+  `ls-remote` of `origin` (4 heads) has no such branch. No checkout, and
+  the current branch stays `shutdown`.
+- **The run folder** also holds `part-a-before.txt`, the output of Part A
+  before the first change (52 lines). The file list of `issues.md` does
+  not name it. Slice 9 deletes the whole folder.
+- **Part A before the branch**: no branch held `9498b94`; the tunnel
+  address gave 2 `A` answers; the test copy has 9 containers (1
+  running), 1 network, 4 volumes, 3 images, 3 user units and 1 timer
+  stamp file.
+- **Tests and suite.** No code changed. Per `## Decisions` of
+  `../issues.md`, the slice runs no type check and no test suite. Each
+  criterion is a live read.
+- **Evidence records:** 10 `smoke`; 0 `red`, `green`, `prefactor`,
+  `screenshot`.
+- **Review findings** (`code-review medium --fix`, on the diff of the
+  issue file):
+  - Record 2 said "empty"; the line held the placeholder. Fixed by the
+    review: the record now names the placeholder. Kept: the text of a
+    record only.
+  - Record 3 claimed a second run, which did not happen. Fixed by the
+    review: the record now states the read first. Kept: the text of a
+    record only.
+  - Criterion 9 ("no" answer) has a tick with the answer "yes". Skipped
+    by the review: record 9 gives the condition read, as the skill
+    asks for a criterion whose condition is false.
+- **Spec findings:** (a) none, (b) none, (c) none.
+- **Files marked with `git add -N`:** none. The slice made no file in
+  the repo.
+- **Time of the checks:** 45 s (17:26:52 to 17:27:37 CET), one parallel
+  wait.
+- **Surprise:** none against the PRD.

@@ -4,7 +4,7 @@ Source: [prd.md](./prd.md)
 
 | Done | # | Title | Blocked by |
 |------|---|-------|------------|
-| [ ]  | 1 | [Code rescue](./issues/01-code-rescue.md) | None |
+| [x]  | 1 | [Code rescue](./issues/01-code-rescue.md) | None |
 | [ ]  | 2 | [Turn off what runs](./issues/02-turn-off-what-runs.md) | [#1](./issues/01-code-rescue.md) |
 | [ ]  | 3 | [Roadmap close](./issues/03-roadmap-close.md) | [#1](./issues/01-code-rescue.md) |
 | [ ]  | 4 | [Address removal](./issues/04-address-removal.md) | [#1](./issues/01-code-rescue.md) |
