@@ -7,7 +7,7 @@ Source: [prd.md](./prd.md)
 | [x]  | 1 | [Code rescue](./issues/01-code-rescue.md) | None |
 | [x]  | 2 | [Turn off what runs](./issues/02-turn-off-what-runs.md) | [#1](./issues/01-code-rescue.md) |
 | [x]  | 3 | [Roadmap close](./issues/03-roadmap-close.md) | [#1](./issues/01-code-rescue.md) |
-| [ ]  | 4 | [Address removal](./issues/04-address-removal.md) | [#1](./issues/01-code-rescue.md) |
+| [x]  | 4 | [Address removal](./issues/04-address-removal.md) | [#1](./issues/01-code-rescue.md) |
 | [ ]  | 5 | [Delete list](./issues/05-delete-list.md) | [#2](./issues/02-turn-off-what-runs.md), [#4](./issues/04-address-removal.md) |
 | [ ]  | 6 | [Local deletes](./issues/06-local-deletes.md) | [#5](./issues/05-delete-list.md) |
 | [ ]  | 7 | [Tunnel removal](./issues/07-tunnel-removal.md) | [#4](./issues/04-address-removal.md), [#5](./issues/05-delete-list.md) |
