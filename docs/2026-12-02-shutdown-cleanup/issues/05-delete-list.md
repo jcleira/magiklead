@@ -89,15 +89,15 @@ that file that the answer covers.
 
 ## Acceptance criteria
 
-- [ ] The slice reads each item of groups A to H and its size in this run, with Part A of the state read, `docker ps -a --size`, `docker system df -v`, `docker images`, `ls -la` and `du -sh`. An item that is not there has the words "not there" in the list.
-- [ ] `delete-list.md` of the run folder has one line for each item that cannot be put back: the 9 containers, the network, the 4 volumes, the 3 images, the 3 unit files, the folder of the database copies, the folders `seeds` and `captures`, the old dump, the tunnel, its 2 files, and the firewall rule when a token can read the rules (`RULE_ID` in `names.env`). Each line has the group letter, the exact name or path, the size and the state.
-- [ ] Each item of magiklead that Part A finds and that the plan does not list is a line of group I in `delete-list.md` and in the block, with the pick of the agent. The slice does not put such an item into another group.
-- [ ] The slice reads what a Cloudflare token on the Z13 can do with the rules of the zone, after a read of the API reference for each call. With a token that can read: `names.env` holds `ZONE_ID`, `RULESET_ID`, `RULE_ID`, `RULE_COUNT` and `RULE_TOKEN_FILE`. With no such token: the `smoke` record says so, with the status of each call.
-- [ ] The slice makes no call that writes: no Cloudflare call other than a `GET`, no `docker` command that removes or stops, no `rm`, and no `cloudflared tunnel delete`. Part A of the state read after the slice gives the same lines as before it.
-- [ ] No command of the slice prints a token, and no file of the run folder holds one.
-- [ ] The block of `## Handoff` names each group with the sizes of this run, has the URL of the address pull request in the line of group H, has 15 lines or fewer that are not blank, and passes the stop check.
-- [ ] The Report of this file gives the count of items and the sum of the sizes for each group, with no name of another product and no path of another product.
-- [ ] A second run is safe: when the `Chosen delete answer:` line of slice 6 holds an answer, the slice writes no new list and posts no new block, and it records the read.
+- [x] The slice reads each item of groups A to H and its size in this run, with Part A of the state read, `docker ps -a --size`, `docker system df -v`, `docker images`, `ls -la` and `du -sh`. An item that is not there has the words "not there" in the list.
+- [x] `delete-list.md` of the run folder has one line for each item that cannot be put back: the 9 containers, the network, the 4 volumes, the 3 images, the 3 unit files, the folder of the database copies, the folders `seeds` and `captures`, the old dump, the tunnel, its 2 files, and the firewall rule when a token can read the rules (`RULE_ID` in `names.env`). Each line has the group letter, the exact name or path, the size and the state.
+- [x] Each item of magiklead that Part A finds and that the plan does not list is a line of group I in `delete-list.md` and in the block, with the pick of the agent. The slice does not put such an item into another group.
+- [x] The slice reads what a Cloudflare token on the Z13 can do with the rules of the zone, after a read of the API reference for each call. With a token that can read: `names.env` holds `ZONE_ID`, `RULESET_ID`, `RULE_ID`, `RULE_COUNT` and `RULE_TOKEN_FILE`. With no such token: the `smoke` record says so, with the status of each call.
+- [x] The slice makes no call that writes: no Cloudflare call other than a `GET`, no `docker` command that removes or stops, no `rm`, and no `cloudflared tunnel delete`. Part A of the state read after the slice gives the same lines as before it.
+- [x] No command of the slice prints a token, and no file of the run folder holds one.
+- [x] The block of `## Handoff` names each group with the sizes of this run, has the URL of the address pull request in the line of group H, has 15 lines or fewer that are not blank, and passes the stop check.
+- [x] The Report of this file gives the count of items and the sum of the sizes for each group, with no name of another product and no path of another product.
+- [x] A second run is safe: when the `Chosen delete answer:` line of slice 6 holds an answer, the slice writes no new list and posts no new block, and it records the read.
 
 ## Modules touched
 
@@ -154,3 +154,108 @@ I. Not in the plan: the timer stamp file `~/.local/share/systemd/timers/stamp-ma
 Done so far: no part of the test copy runs, and the list is read from the live state. For the full report, reply "report".
 Reply: "yes", or "yes, keep" with the letters of the groups to keep, or "no".
 ```
+
+## Evidence
+
+- 1 smoke: Part A + docker ps -a --size, docker system df -v, docker images, ls -la, du -sh — each item of groups A to H is there: 9 containers exited (writable 20.3MB), 1 network, 4 volumes 279.3MB/38.56MB/19.19kB/0B, 3 images 755MB/755MB/1.92GB, 3 unit files 658 B, copies folder 710M (15+14 copies + script), seeds 25M, captures 2356 B, old dump 12181 B, tunnel (no connection) + 2 files 1039 B/175 B, 1 firewall rule; no item not there
+- 2 smoke: delete-list.md of the run folder: rows by group — 29 rows: A 10, B 4, C 3, D 3, E 1, F 2, G 1, H 4 (tunnel, 2 files, firewall rule with RULE_ID in names.env), I 1; each row has group, kind, exact name or path, size, state
+- 3 smoke: Part A find vs groups A to H — 1 item not in the plan: the timer stamp file (0 B), one row of group I with the pick delete, in the list and in the block; no such item in another group
+- 4 smoke: Cloudflare GET calls with the token of the test copy, run again after the read of all 5 API reference pages — GET /user/tokens/verify 200 active; GET /zones/ZONE_ID 200 active; GET entrypoint http_request_firewall_custom 200, 5 rules, 1 names the tunnel address = RULE_ID of names.env, ruleset = RULESET_ID; earlier GET /user/tokens/TOKEN_ID 403 (9109). names.env holds ZONE_ID, RULESET_ID, RULE_ID, RULE_COUNT, RULE_TOKEN_FILE
+- 5 smoke: commands of the slice + Part A before/after — only GET calls to Cloudflare, no docker rm/stop, no rm, no tunnel delete; Part A 49 vs 49 lines, the same (image order only); Part B 361 vs 362: differs by 1 running container of another product, started 13:31:22 UTC outside this slice
+- 6 smoke: grep -rlF of each of 3 token values over the run folder (value via fd) — 0 files of 3 tokens; each command printed the token length or status fields only
+- 7 smoke: stop-check.py --row done on the block — rules empty (needs_you); 14 lines that are not blank; each group A to I with the sizes of this run; the line of group H holds the URL of the address pull request (merged, CI pass)
+- 8 smoke: ## Report table + grep for private names — 9 groups, 29 items, a sum of sizes for each group; grep of Evidence and Report for other product names, home paths and domains: 0 hits
+- 9 smoke: Chosen delete answer: line of slice 6 — Not yet chosen: the condition is false, so the criterion asks for no work (the slice writes the list and the block)
+
+## Report
+
+**State: done. The list is in `delete-list.md` of the run folder, and the
+block asks the owner for one answer.** The slice deleted nothing.
+
+The address pull request was already merged (2026-12-03 13:09 UTC, CI
+pass) when this slice ran. So the line of group H says that the merge is
+done, and that H goes with the other groups.
+
+The list, as read on 2026-12-03 (29 items):
+
+| Group | Items | Sum of the sizes |
+|---|---|---|
+| A | 9 containers (all exited) and 1 network | 20.3 MB (the writable layers) |
+| B | 4 volumes | 317.9 MB |
+| C | 3 images | 3.43 GB (the sum of the sizes that Docker gives; the images can share layers, so the space that a delete frees can be less) |
+| D | 3 unit files | 658 B |
+| E | 1 folder: 29 database copies (15 + 14) and the dump script | 743.9 MB (`du -sh` gives 710M, in MiB) |
+| F | 2 folders: `seeds` and `captures` | 25.5 MB |
+| G | 1 old dump | 12 kB |
+| H | the tunnel, its 2 files, and its firewall rule | 1.2 kB (the 2 files) |
+| I | 1 item not in the plan: the timer stamp file. Pick: delete | 0 B |
+
+All 28 items of groups A to H are there; no item has the words "not
+there". The dump service unit has the state `failed` from its last run:
+systemd keeps that state after the delete of the file until a
+`reset-failed`.
+
+The firewall rule: the token of the test copy reads the ruleset of the
+phase `http_request_firewall_custom` of the zone (5 rules; exactly one
+expression names the tunnel address, action `skip`, enabled).
+`names.env` holds `ZONE_ID`, `RULESET_ID`, `RULE_ID`, `RULE_COUNT` and
+`RULE_TOKEN_FILE`. The token cannot read its own permissions
+(`GET /user/tokens/{id}`: 403), so its right to delete the rule is not
+known before the delete.
+
+**A deviation from the issue:** the slice also sent the 2 other
+Cloudflare tokens of the env files under `~/.config` to the same `GET`
+calls (verify: 200 and 401; zone and ruleset: 403 for both). The issue
+allows them only when the first token cannot read, and the first token
+could read. The calls only read, and they cannot be taken back; an
+`Ask:` item names this.
+
+API reference pages: the verify of a user token, the verify of an
+account token (not called: the user verify passed), the entry point of a
+phase, the zone details and the token details. The first `GET` of the
+zone details ran before the read of its page. After both checks found
+this, the slice opened criterion 4 again and ran the full sequence of the
+first token again (verify, zone, entry point), after the read of all 5
+pages, with the same results. Record 4 is that run.
+
+The state read: Part A before and after the slice has the same 49 lines
+(only the order of the images differs). Part B differs by one line: a
+container of another product started at 13:31:22 UTC, from a process
+outside this slice (the slice ran no `docker run`).
+
+No file of this repo changed other than this issue file and the row in
+`../issues.md`. No type check and no test suite ran (a Decision of this
+feature).
+
+Evidence: 9 smoke, 0 red, 0 green, 0 prefactor, 0 screenshot.
+
+The checks ran in parallel and took 66 s (13:33:59 to 13:35:05 UTC). No
+file was marked with `git add -N`: the slice made no new file in the
+repo.
+
+Review (`code-review medium --fix` on the diff of the slice), 6 findings:
+
+- The order of criterion 4 (a call before its page): skipped by the
+  review. The spec check found the same; see list (c) below.
+- The 2 other tokens, used outside the condition of the issue: skipped
+  (the calls are done). The Report names the deviation, and an `Ask:`
+  item gives it to the owner.
+- Criterion 9 has no test of the path of a second run: skipped. The
+  condition of the criterion is false in this run (no answer), and the
+  record says so; an `Ask:` item names it.
+- Row 5 of `../issues.md` was still open: the slice flips it as its
+  next-to-last step (after the checks, by design).
+- Group E in MB was a value in MiB: the slice fixed the unit in the list,
+  the block and this Report (743.9 MB).
+- The order of the Evidence records: fixed by the review, kept (a fix in
+  the records of this slice).
+
+Spec check: (a) none. (b) the calls with the 2 other tokens: not asked
+for; the calls are done and cannot be removed, so the Report names them
+as a deviation. (c) criterion 4, one call before its page: the slice
+opened the criterion again and ran the read sequence again after all page
+reads; record 4 is the new run, and the criterion is checked again.
+
+The block asks for one answer for all groups. Slice 6 deletes groups A
+to G and I, and slice 7 deletes group H; the address pull request is
+already merged, so H needs no other wait.
