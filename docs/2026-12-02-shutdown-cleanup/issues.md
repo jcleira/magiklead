@@ -11,7 +11,7 @@ Source: [prd.md](./prd.md)
 | [x]  | 5 | [Delete list](./issues/05-delete-list.md) | [#2](./issues/02-turn-off-what-runs.md), [#4](./issues/04-address-removal.md) |
 | [x]  | 6 | [Local deletes](./issues/06-local-deletes.md) | [#5](./issues/05-delete-list.md) |
 | [x]  | 7 | [Tunnel removal](./issues/07-tunnel-removal.md) | [#4](./issues/04-address-removal.md), [#5](./issues/05-delete-list.md) |
-| [ ]  | 8 | [End check and report](./issues/08-end-check-and-report.md) | [#3](./issues/03-roadmap-close.md), [#6](./issues/06-local-deletes.md), [#7](./issues/07-tunnel-removal.md) |
+| [x]  | 8 | [End check and report](./issues/08-end-check-and-report.md) | [#3](./issues/03-roadmap-close.md), [#6](./issues/06-local-deletes.md), [#7](./issues/07-tunnel-removal.md) |
 | [ ]  | 9 | [Unipile proof](./issues/09-unipile-proof.md) | [#8](./issues/08-end-check-and-report.md) |
 
 ## The words of this feature
