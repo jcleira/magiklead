@@ -9,7 +9,7 @@ Source: [prd.md](./prd.md)
 | [x]  | 3 | [Roadmap close](./issues/03-roadmap-close.md) | [#1](./issues/01-code-rescue.md) |
 | [x]  | 4 | [Address removal](./issues/04-address-removal.md) | [#1](./issues/01-code-rescue.md) |
 | [x]  | 5 | [Delete list](./issues/05-delete-list.md) | [#2](./issues/02-turn-off-what-runs.md), [#4](./issues/04-address-removal.md) |
-| [ ]  | 6 | [Local deletes](./issues/06-local-deletes.md) | [#5](./issues/05-delete-list.md) |
+| [x]  | 6 | [Local deletes](./issues/06-local-deletes.md) | [#5](./issues/05-delete-list.md) |
 | [ ]  | 7 | [Tunnel removal](./issues/07-tunnel-removal.md) | [#4](./issues/04-address-removal.md), [#5](./issues/05-delete-list.md) |
 | [ ]  | 8 | [End check and report](./issues/08-end-check-and-report.md) | [#3](./issues/03-roadmap-close.md), [#6](./issues/06-local-deletes.md), [#7](./issues/07-tunnel-removal.md) |
 | [ ]  | 9 | [Unipile proof](./issues/09-unipile-proof.md) | [#8](./issues/08-end-check-and-report.md) |
@@ -156,3 +156,5 @@ a file of this repo. A file of this repo gives only counts, and the words
 - This repo gets one pull request, with the docs of this folder only. Slice 9 opens it (the agent, 2026-12-02; shown to jcleira on 2026-12-02, no objection).
 - The end report is the file `report.md` of this folder (the agent, 2026-12-02).
 - jcleira approved the breakdown of 9 slices as printed: "yes" (jcleira, 2026-12-02).
+- Delete list: "yes", each group A to I, the timer stamp file too ("yes delete everything", jcleira, 2026-12-04).
+- Address removal: the address pull request is merged ("merged", jcleira, 2026-12-03).

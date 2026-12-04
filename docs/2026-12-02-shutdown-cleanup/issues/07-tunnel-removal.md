@@ -3,9 +3,9 @@
 **Source PRD**: [../prd.md](../prd.md)
 **Blocked by**: [04 — Address removal](./04-address-removal.md), [05 — Delete list](./05-delete-list.md)
 
-Chosen address pull request state: Not yet chosen. One of: merged.
+Chosen address pull request state: merged
 
-Chosen delete answer: Not yet chosen. One of: yes; "yes, keep" with the letters of the groups to keep; no.
+Chosen delete answer: yes
 
 ## Rules of this run
 
